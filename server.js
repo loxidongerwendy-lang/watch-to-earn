@@ -108,6 +108,14 @@ app.post('/api/admin/pay', async (req, res) => {
     try { await pool.query("UPDATE withdrawals SET status = 'paid' WHERE id = $1", [req.body.id]); res.json({ success: true }); } catch (err) { res.status(500).json({ error: "Erreur" }); }
 });
 
+// ROUTE POUR LES UTILISATEURS (Celle qui manquait !)
+app.get('/api/admin/users', async (req, res) => {
+    try {
+        const result = await pool.query("SELECT id, username, balance, videos_watched, referrer FROM users ORDER BY id DESC");
+        res.json(result.rows);
+    } catch (err) { res.status(500).json({ error: "Erreur" }); }
+});
+
 app.post('/api/bonus', (req, res) => { res.status(400).json({ error: "Bientôt disponible" }); });
 
 const PORT = process.env.PORT || 3000;
