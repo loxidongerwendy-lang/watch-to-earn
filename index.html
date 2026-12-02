@@ -213,12 +213,20 @@
   </div>
 </div>
 
+<!-- PAGE ADMIN -->
 <div id="page-admin" class="page" style="background: #1a1a1a; min-height: 100vh;">
   <div class="header">
     <h1 style="font-size: 24px;">Panneau Admin</h1>
     <button class="btn-white" style="padding: 8px 12px; font-size: 12px;" onclick="logout()">Quitter</button>
   </div>
-  <div id="admin-list" class="card-list"></div>
+  
+  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <button class="btn-white" style="flex: 1; padding: 10px;" onclick="showAdminTab('withdrawals')">Retraits</button>
+    <button class="btn-gold" style="flex: 1; padding: 10px;" onclick="showAdminTab('users')">Utilisateurs</button>
+  </div>
+
+  <div id="admin-withdrawals-list" class="card-list"></div>
+  <div id="admin-users-list" class="card-list" style="display: none;"></div>
 </div>
 
 <div class="bottom-nav" id="main-nav" style="display: none;">
@@ -472,10 +480,23 @@
       document.getElementById('paymentModal').classList.remove('active');
   }
 
+  // --- FONCTIONS ADMIN ---
+  function showAdminTab(tab) {
+      if(tab === 'withdrawals') {
+          document.getElementById('admin-withdrawals-list').style.display = 'block';
+          document.getElementById('admin-users-list').style.display = 'none';
+          loadAdminWithdrawals();
+      } else {
+          document.getElementById('admin-withdrawals-list').style.display = 'none';
+          document.getElementById('admin-users-list').style.display = 'block';
+          loadAdminUsers();
+      }
+  }
+
   async function loadAdminWithdrawals() {
       const res = await fetch(`${API_URL}/api/admin/withdrawals`);
       const requests = await res.json();
-      const list = document.getElementById('admin-list');
+      const list = document.getElementById('admin-withdrawals-list');
       list.innerHTML = '';
       if(requests.length === 0) { list.innerHTML = '<div style="color:#fff; text-align:center;">Aucune demande en attente.</div>'; return; }
       requests.forEach(req => {
@@ -500,7 +521,31 @@
       loadAdminWithdrawals();
   }
 
+  async function loadAdminUsers() {
+      const res = await fetch(`${API_URL}/api/admin/users`);
+      const users = await res.json();
+      const list = document.getElementById('admin-users-list');
+      list.innerHTML = '';
+      if(users.length === 0) { list.innerHTML = '<div style="color:#fff; text-align:center;">Aucun utilisateur inscrit.</div>'; return; }
+      users.forEach(u => {
+          list.innerHTML += `
+            <div class="card-row" style="border-bottom: 1px solid #333; padding: 15px 0;">
+                <div class="row-left">
+                    <div class="icon-box" style="background: #333; color: var(--gold);">${u.username.charAt(0).toUpperCase()}</div>
+                    <div>
+                        <div class="row-title" style="color:#fff;">${u.username}</div>
+                        <div class="row-sub">Vidéos: ${u.videos_watched} | Parrain: ${u.referrer || 'Aucun'}</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="color: #4ade80; font-weight: bold; font-size: 16px;">$${u.balance.toFixed(2)}</div>
+                </div>
+            </div>
+          `;
+      });
+  }
+
   window.onload = () => { loadData(); loadVideos(); };
 </script>
 </body>
-                                                                                                                                                                                                                                                      </html>
+    </html>
