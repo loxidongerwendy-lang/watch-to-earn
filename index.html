@@ -2,288 +2,334 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3A">
 <title>Watch-to-Earn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
-  :root { --bg: #000; --card-bg: #111; --card-border: #222; --text-main: #fff; --text-muted: #888; --gold: #e5c158; --gold-bg: rgba(229, 193, 88, 0.1); --btn-white: #fff; --btn-text: #000; --nav-bg: #0a0a0a; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background-color: var(--bg); color: var(--text-main); padding-bottom: 80px; overflow-x: hidden; }
-  h1, h2, h3, .serif { font-family: 'Playfair Display', serif; font-weight: 400; }
-  #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 2000; display: flex; flex-direction: column; justify-content: center; padding: 30px; }
-  #login-screen h1 { font-size: 40px; text-align: center; margin-bottom: 30px; }
-  .input-group { margin-bottom: 15px; }
-  .input-group input { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #333; background: #111; color: #fff; font-size: 16px; }
-  .input-group input:focus { outline: none; border-color: var(--gold); }
-  .auth-buttons { display: flex; gap: 10px; margin-top: 20px; }
-  .auth-buttons button { flex: 1; padding: 15px; }
-  .switch-auth { text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 14px; cursor: pointer; }
-  .switch-auth span { color: var(--gold); }
-  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--nav-bg); display: flex; justify-content: space-around; padding: 10px 0 15px 0; border-top: 1px solid var(--card-border); z-index: 100; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 10px; text-transform: uppercase; cursor: pointer; position: relative; padding-top: 10px;}
-  .nav-item.active { color: var(--text-main); }
-  .nav-item.active::before { content: ''; position: absolute; top: 0; width: 30px; height: 2px; background: var(--gold); border-radius: 2px; }
-  .nav-icon { font-size: 20px; margin-bottom: 4px; }
-  .page { display: none; padding: 20px; animation: fadeIn 0.3s ease; }
-  .page.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; margin-top: 10px; }
-  .header h1 { font-size: 32px; line-height: 1.1; }
-  .lang-selector { background: var(--card-bg); border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 8px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
-  .balance-card { background: linear-gradient(135deg, #1a1a1a, #0a0a0a); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; position: relative; margin-bottom: 25px; }
-  .balance-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; }
-  .balance-amount { font-size: 38px; font-family: 'Playfair Display', serif; font-weight: 600; }
-  .balance-sub { font-size: 16px; color: #aaa; margin-top: 5px; }
-  .card-name { position: absolute; bottom: 20px; left: 25px; font-size: 10px; letter-spacing: 2px; color: #666; text-transform: uppercase; }
-  .btn-white { background: var(--btn-white); color: var(--btn-text); border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 0 #999; transition: transform 0.1s, box-shadow 0.1s; }
-  .btn-white:active { transform: translateY(4px); box-shadow: 0 0 0 #999; }
-  .btn-gold { background: var(--gold); color: #000; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 4px 0 #a3822c; }
-  .btn-gold:active { transform: translateY(4px); box-shadow: 0 0 0 #a3822c; }
-  .card-list { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 15px; margin-bottom: 15px; }
-  .video-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #222; cursor: pointer; }
-  .video-item:last-child { border-bottom: none; }
-  .row-left { display: flex; align-items: center; gap: 15px; }
-  .icon-box { width: 40px; height: 40px; border-radius: 10px; background: #1a1a1a; border: 1px solid #333; display: flex; justify-content: center; align-items: center; font-size: 18px; }
-  .row-title { font-size: 15px; font-weight: 500; }
-  .row-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .badge { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
-  .badge-green { background: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid #4ade80; }
-  .badge-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); }
-  .badge-red { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; }
-  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
-  .modal-overlay.active { display: flex; }
-  .video-container { width: 100%; max-width: 400px; background: #000; border-radius: 16px; overflow: hidden; position: relative; border: 1px solid #333; }
-  .video-container video { width: 100%; display: block; }
-  .timer-overlay { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
-  .modal-actions { margin-top: 20px; width: 100%; max-width: 400px; display: flex; gap: 10px; }
-  .modal-actions button { flex: 1; }
-  .stats-row { display: flex; border: 1px solid var(--card-border); border-radius: 16px; margin-bottom: 20px; }
-  .stat-box { flex: 1; text-align: center; padding: 20px 0; border-right: 1px solid var(--card-border); }
-  .stat-box:last-child { border-right: none; }
-  .stat-val { font-size: 28px; font-family: 'Playfair Display', serif; }
-  .stat-label { font-size: 9px; text-transform: uppercase; color: var(--text-muted); margin-top: 5px; letter-spacing: 1px; }
-  .ref-box { background: #111; border: 1px solid #333; border-radius: 12px; display: flex; align-items: center; padding: 5px; padding-left: 15px; margin-bottom: 30px; }
-  .ref-input { flex: 1; background: transparent; border: none; color: #888; font-size: 12px; outline: none; }
-  .profile-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 20px; }
-  .profile-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
-  .avatar { width: 60px; height: 60px; border-radius: 16px; background: #1a1a1a; border: 1px solid #333; display: flex; justify-content: center; align-items: center; font-size: 28px; font-family: 'Playfair Display', serif; color: var(--gold); text-transform: uppercase; }
-  .profile-name { font-size: 28px; font-family: 'Playfair Display', serif; margin-bottom: 5px; }
-  .menu-list { border-top: 1px solid var(--card-border); }
-  .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--card-border); cursor: pointer; }
-  .menu-left { display: flex; align-items: center; gap: 15px; }
-  .menu-icon { width: 36px; height: 36px; border-radius: 10px; background: #1a1a1a; display: flex; justify-content: center; align-items: center; font-size: 16px; color: #ccc; }
-  .arrow { color: #555; font-size: 18px; }
+:root{--ink:#0B1B3A;--ink-2:#17306B;--primary:#3B5BFF;--accent:#0FA676;--accent-soft:#E3F7EF;--bg:#F3F5FA;--surface:#fff;--surface-2:#fff;--line:#E3E8F1;--text:#0F1B33;--muted:#667590;--danger:#E5484D;--r:18px;--shadow:0 1px 2px rgba(11,27,58,.05),0 8px 24px rgba(11,27,58,.06);--display:'Sora',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5;padding-bottom:96px;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.page{display:none;padding:20px;max-width:520px;margin:0 auto}
+.page.active{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px;gap:12px}
+.top h1{font-size:26px;line-height:1.15}
+.top p{font-size:14px;color:var(--muted)}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--muted);font-weight:500}
+
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:600;font-size:15px;transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.5}
+.btn-primary,.btn-gold{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(59,91,255,.28)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-ghost{background:#EAEFF8;color:var(--ink)}
+.btn-sm{padding:9px 15px;font-size:13px;border-radius:11px}
+.btn-block{width:100%}
+
+/* connexion */
+#login-screen{position:fixed;inset:0;z-index:2000;background:linear-gradient(160deg,var(--ink),var(--ink-2));display:flex;flex-direction:column;overflow:auto}
+.login-hero{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 28px 34px;color:#fff;max-width:520px;width:100%;margin:0 auto}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px}
+.login-hero h1{font-size:36px;line-height:1.08;margin-bottom:10px}
+.login-hero p{color:#B8C6E6;max-width:300px}
+.login-sheet{background:#fff;border-radius:28px 28px 0 0;padding:26px 24px calc(28px + env(safe-area-inset-bottom,0px));max-width:520px;width:100%;margin:0 auto}
+.field{margin-bottom:12px}
+.field input,.modal-card input,.modal-card select{width:100%;padding:15px;border-radius:14px;border:1.5px solid var(--line);background:#F8FAFD;color:var(--text);font-size:16px;font-family:inherit}
+.field input:focus,.modal-card input:focus,.modal-card select:focus{outline:none;border-color:var(--primary);background:#fff}
+.auth-buttons{display:flex;gap:10px;margin-top:16px}.auth-buttons .btn{flex:1}
+.auth-buttons .btn-white{background:#EAEFF8}
+.switch-auth{text-align:center;margin-top:14px;color:var(--muted);font-size:14px;min-height:20px}
+
+/* hero solde */
+.hero{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:26px;padding:24px 22px 22px;position:relative;overflow:hidden;box-shadow:0 18px 36px rgba(11,27,58,.25);margin-bottom:16px}
+.hero::before{content:'';position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(15,166,118,.55),transparent 70%)}
+.hero>*{position:relative}
+.hero .lbl{font-size:13.5px;color:#B8C6E6}
+.hero .amount{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:6px 0 2px}
+.hero .sub{font-size:14.5px;color:#B8C6E6}
+.goal{margin-top:22px;background:rgba(255,255,255,.08);border-radius:14px;padding:13px 14px}
+.goal-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.goal-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#12C98E,#7CF0C5);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.goal-txt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-top:9px;color:#DCE6FA}
+.holder{font-size:12.5px;color:#8EA2CC;margin-top:14px}
+
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.action{background:var(--surface);border:0;border-radius:16px;padding:14px 4px 11px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--text)}
+.action i{font-style:normal;width:40px;height:40px;border-radius:13px;background:#EAEFFF;display:flex;align-items:center;justify-content:center;font-size:18px}
+.action:active{transform:scale(.96)}
+
+.panel{background:var(--surface);border-radius:var(--r);padding:6px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel.pad{padding:18px}
+.card-row,.video-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.card-row:last-child,.video-item:last-child{border-bottom:0}
+.video-item{cursor:pointer}
+.row-left{display:flex;align-items:center;gap:13px;min-width:0}
+.icon-box{flex:none;width:42px;height:42px;border-radius:13px;background:#EAEFFF;display:flex;justify-content:center;align-items:center;font-size:19px}
+.row-title{font-weight:600;font-size:15px}
+.row-sub{font-size:13px;color:var(--muted);word-break:break-word}
+.play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:flex;justify-content:center;align-items:center;font-size:14px;box-shadow:0 6px 14px rgba(59,91,255,.3)}
+.reward{font-family:var(--display);font-weight:600;color:var(--accent);font-size:14.5px;white-space:nowrap;background:var(--accent-soft);padding:5px 10px;border-radius:99px}
+.reward.gain{color:var(--accent)}
+.reward.loss{color:var(--danger);background:#FDECEC}
+.empty{color:var(--muted);text-align:center;padding:24px 10px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:32px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.ref-box{display:flex;gap:8px;align-items:center;background:var(--surface);border-radius:var(--r);padding:8px 8px 8px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.ref-input{flex:1;min-width:0;background:transparent;border:0;color:var(--muted);font-size:13px;outline:none}
+.note{font-size:13px;color:var(--muted);text-align:center}
+
+.profile{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.avatar{flex:none;width:68px;height:68px;border-radius:22px;background:linear-gradient(145deg,var(--primary),#6C83FF);color:#fff;display:flex;justify-content:center;align-items:center;font-family:var(--display);font-weight:700;font-size:30px;text-transform:uppercase}
+.profile-name{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15}
+.meta{font-size:13.5px;color:var(--muted);margin-top:2px}
+.meta b{color:var(--accent)}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
+.menu-item:last-child{border-bottom:0}
+.menu-left{display:flex;align-items:center;gap:14px}
+.menu-icon{width:38px;height:38px;border-radius:12px;background:#EAEFFF;display:flex;justify-content:center;align-items:center}
+.arrow{color:#A3AEC4;font-size:20px}
+
+.back{display:flex;align-items:center;gap:12px;margin:4px 0 20px}
+.back h1{font-size:24px}
+.rule{margin-bottom:18px}.rule b{display:block;margin-bottom:3px}.rule p{font-size:14px;color:var(--muted);line-height:1.6}
+.rule-h{color:var(--primary);font-size:18px;margin:8px 0 14px}
+.id-card{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--r);padding:20px;margin-bottom:20px}
+.id-card .badge{display:inline-block;background:#FFF1CC;color:#8A5A00;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-top:10px}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:100}
+.nav-item{flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:500;cursor:pointer;padding:4px 0}
+.nav-icon{font-size:19px;line-height:1;padding:5px 16px;border-radius:99px;transition:background .15s}
+.nav-item.active{color:var(--primary);font-weight:700}
+.nav-item.active .nav-icon{background:#EAEFFF}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(11,27,58,.7);backdrop-filter:blur(4px);z-index:1000;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-card{width:100%;max-width:380px;background:#fff;border-radius:24px;padding:24px}
+.modal-card h3{font-size:21px;margin-bottom:12px}
+.modal-card label{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:12px 0 5px}
+.modal-card .row{display:flex;gap:10px;margin-top:22px}.modal-card .row .btn{flex:1}
+.video-container{width:100%;max-width:400px;background:#000;border-radius:20px;overflow:hidden;position:relative}
+.video-container video{width:100%;display:block;min-height:200px}
+.timer-overlay{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.7);color:#fff;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.modal-actions{margin-top:18px;width:100%;max-width:400px;display:flex;gap:10px}.modal-actions .btn{flex:1}
+#toast-msg{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;font-weight:600;font-size:14px;z-index:9999}
+#page-admin{max-width:720px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <div id="login-screen">
-  <h1>Watch-to-Earn</h1>
-  <div class="input-group"><input type="text" id="auth-username" placeholder="Nom d'utilisateur"></div>
-  <div class="input-group"><input type="password" id="auth-password" placeholder="Mot de passe"></div>
-  <div class="auth-buttons">
-    <button class="btn-white" onclick="login()">Se connecter</button>
-    <button class="btn-gold" onclick="register()">S'inscrire</button>
+  <div class="login-hero">
+    <div class="logo">▶</div>
+    <h1>Regardez.<br>Gagnez. Retirez.</h1>
+    <p>Des vidéos courtes, des gains réels, un retrait direct sur MonCash ou NatCash.</p>
   </div>
-  <div class="switch-auth" id="auth-msg"></div>
+  <div class="login-sheet">
+    <div class="field"><input type="text" id="auth-username" placeholder="Nom d'utilisateur" autocomplete="username"></div>
+    <div class="field"><input type="password" id="auth-password" placeholder="Mot de passe" autocomplete="current-password"></div>
+    <div class="auth-buttons">
+      <button class="btn btn-primary" onclick="login()">Se connecter</button>
+      <button class="btn btn-white" onclick="register()">S'inscrire</button>
+    </div>
+    <div class="switch-auth" id="auth-msg"></div>
+  </div>
 </div>
 
 <div id="page-accueil" class="page active">
-  <div class="header">
-    <h1>bonjour,<br><span id="ui-username-main">...</span></h1>
-    <div class="lang-selector">🌐 FRANÇAIS ▾</div>
+  <div class="top">
+    <div><p>Bonjour,</p><h1 id="ui-username-main">...</h1></div>
+    <div class="chip">🌐 Français</div>
   </div>
-  <div class="balance-card">
-    <div class="balance-label">WATCH-TO-EARN</div>
-    <div class="balance-amount" id="main-balance">$0.00 USD</div>
-    <div class="balance-sub">≈ HTG 0 HTG</div>
-    <div class="card-name" id="ui-username-card">...</div>
-  </div>
-  <button class="btn-white" style="margin-bottom: 25px;" onclick="openWithdrawModal()">Retirer</button>
-  <div class="card-list" style="display: flex; align-items: center; justify-content: space-between;">
-    <div class="row-left">
-      <div class="icon-box" style="color: var(--gold);">🎁</div>
-      <div><div class="row-title">Prime quotidienne</div><div class="row-sub" style="color: var(--gold);">$3.00 USD · ≈ HTG 393 HTG</div></div>
+  <div class="hero">
+    <div class="lbl">Solde disponible</div>
+    <div class="amount" id="main-balance">$0.00 USD</div>
+    <div class="sub" id="htg-main">≈ HTG 0 HTG</div>
+    <div class="goal">
+      <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div></div>
+      <div class="goal-txt"><span id="goal-text">Encore $10.00 avant votre premier retrait</span><span>$10</span></div>
     </div>
-    <button class="btn-gold" id="bonus-btn" onclick="claimBonus()">Récupérer</button>
+    <div class="holder" id="ui-username-card">...</div>
+  </div>
+  <div class="actions">
+    <button class="action" onclick="openWithdrawModal()"><i>💸</i>Retirer</button>
+    <button class="action" onclick="switchTab('gagner', document.querySelector('.nav-item:nth-child(2)'))"><i>▶️</i>Gagner</button>
+    <button class="action" onclick="switchTab('equipe', document.querySelector('.nav-item:nth-child(3)'))"><i>👥</i>Inviter</button>
+    <button class="action" onclick="switchTab('portefeuille', document.querySelector('.nav-item:nth-child(4)'))"><i>🧾</i>Historique</button>
+  </div>
+  <div class="panel">
+    <div class="card-row">
+      <div class="row-left">
+        <div class="icon-box">🎁</div>
+        <div><div class="row-title">Prime quotidienne</div><div class="row-sub">$3.00 USD · ≈ HTG 393</div></div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="bonus-btn" onclick="claimBonus()">Récupérer</button>
+    </div>
   </div>
 </div>
 
 <div id="page-gagner" class="page">
-  <div class="header" style="margin-bottom: 15px;"><h1 style="font-size: 28px;">regard<br>er &<br>gagner</h1></div>
-  <div class="card-list" id="video-list-container"></div>
+  <div class="top"><div><h1>Regarder et gagner</h1><p>Choisissez une vidéo et regardez-la jusqu'au bout.</p></div></div>
+  <div class="panel" id="video-list-container"></div>
 </div>
 
 <div id="page-equipe" class="page">
-  <div class="header"><h1 style="font-size: 32px;">votre équipe</h1></div>
-  <div class="stats-row">
-    <div class="stat-box"><div class="stat-val" id="team-count">0</div><div class="stat-label">MEMBRES</div></div>
-    <div class="stat-box"><div class="stat-val" style="color: var(--gold);">1$</div><div class="stat-label">PAR GAIN</div></div>
+  <div class="top"><div><h1>Votre équipe</h1><p>Invitez vos amis et gagnez avec eux.</p></div></div>
+  <div class="stats">
+    <div class="stat"><b id="team-count">0</b><span>Membres</span></div>
+    <div class="stat"><b style="color:var(--accent)">1$</b><span>Par gain</span></div>
   </div>
   <div class="ref-box">
-    <input type="text" class="ref-input" id="ref-link" readonly>
-    <button class="btn-white" style="padding: 10px 15px; font-size: 12px;" onclick="copyRef()">Copier</button>
+    <input type="text" class="ref-input" id="ref-link" readonly aria-label="Votre lien de parrainage">
+    <button class="btn btn-primary btn-sm" onclick="copyRef()">Copier</button>
   </div>
-  <p style="font-size: 12px; color: #888; text-align: center;">Gagnez 1$ à chaque fois qu'un membre de votre équipe regarde une vidéo !</p>
+  <p class="note">Gagnez 1$ à chaque fois qu'un membre de votre équipe regarde une vidéo.</p>
 </div>
 
 <div id="page-portefeuille" class="page">
-  <div class="header" style="margin-top: 20px;"><h1 style="font-size: 32px;">portefeuille</h1></div>
-  <div class="card-list" style="padding: 25px 20px;">
-    <div style="font-size: 10px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">SOLDE</div>
-    <div style="font-size: 36px; font-family: 'Playfair Display', serif;" id="wallet-balance">$0.00 USD</div>
-    <div style="font-size: 16px; color: #aaa; margin-top: 5px;">≈ HTG 0 HTG</div>
+  <div class="top"><h1>Portefeuille</h1></div>
+  <div class="panel pad">
+    <div class="row-sub">Solde</div>
+    <div style="font-family:var(--display);font-weight:700;font-size:36px;letter-spacing:-.03em" id="wallet-balance">$0.00 USD</div>
+    <div class="row-sub" id="htg-wallet" style="font-size:15px">≈ HTG 0 HTG</div>
   </div>
-  <h3 class="serif" style="font-size: 20px; margin-bottom: 15px;">Historique</h3>
-  <div class="card-list" id="history-list"></div>
+  <h3 style="font-size:18px;margin:22px 0 10px">Historique</h3>
+  <div class="panel" id="history-list"></div>
 </div>
 
 <div id="page-moi" class="page">
-  <div class="profile-card">
-    <div class="avatar" id="ui-avatar" style="margin: 0 auto 10px auto;">?</div>
-    <div class="profile-name" id="ui-username-moi" style="font-size: 24px;">...</div>
-    <div style="font-size: 12px; color: var(--gold); margin-top: 5px;">Statut : Actif 🟢</div>
-    <div style="margin-top: 15px; font-size: 14px; color: #ccc;">Solde actuel : <span id="profile-balance" style="color: #4ade80; font-weight: bold;">$0.00</span></div>
-    <div style="margin-top: 5px; font-size: 14px; color: var(--gold);">Niveau : <span id="profile-level">Débutant</span> (<span id="profile-videos">0</span> vidéos)</div>
+  <div class="profile">
+    <div class="avatar" id="ui-avatar">?</div>
+    <div>
+      <div class="profile-name" id="ui-username-moi">...</div>
+      <div class="meta">Solde : <b id="profile-balance">$0.00</b></div>
+      <div class="meta">Niveau <span id="profile-level">Débutant</span> · <span id="profile-videos">0</span> vidéos</div>
+    </div>
   </div>
-  <div class="menu-list">
-    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon">👤</div><span>Mon Compte</span></div><span class="arrow">›</span></div>
+  <div class="panel">
+    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon">👤</div><span>Mon compte</span></div><span class="arrow">›</span></div>
     <div class="menu-item" onclick="openPaymentModal()"><div class="menu-left"><div class="menu-icon">💳</div><span>Compte de paiement</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon">📖</div><span>Règles & Comment ça marche</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon">❓</div><span>Aide & Support</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="logout()" style="border: none; margin-top: 10px;"><div class="menu-left"><div class="menu-icon" style="color: #ef4444;">🚪</div><span style="color: #ef4444;">Déconnexion</span></div></div>
+    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon">📖</div><span>Règles et fonctionnement</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon">❓</div><span>Aide et support</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon" style="background:#FDECEC">🚪</div><span style="color:var(--danger)">Déconnexion</span></div></div>
   </div>
 </div>
 
 <div id="page-compte" class="page">
-  <div class="header" style="margin-bottom: 20px;">
-    <button class="btn-white" style="padding: 8px 16px; font-size: 12px;" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
-    <h1 style="font-size: 24px;">Mon Compte</h1>
-    <div style="width: 40px;"></div>
+  <div class="back">
+    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
+    <h1>Mon compte</h1>
   </div>
-  <div style="background: #fff; border-radius: 20px; padding: 20px; color: #000; margin-bottom: 20px;">
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+  <div class="id-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
-        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 5px;" id="compte-nom">...</h2>
-        <div style="font-size: 14px; color: #555; display: flex; align-items: center; gap: 5px;"><span>📱 MonCash / NatCash</span></div>
+        <h2 style="font-size:21px" id="compte-nom">...</h2>
+        <div style="font-size:14px;color:#B8C6E6">📱 MonCash / NatCash</div>
       </div>
-      <div style="width: 60px; height: 60px; border-radius: 50%; background: #ffebee; display: flex; justify-content: center; align-items: center; font-size: 28px; font-weight: bold; color: #d32f2f; border: 2px solid #fff;" id="compte-avatar">L</div>
+      <div class="avatar" id="compte-avatar" style="width:54px;height:54px;font-size:24px">L</div>
     </div>
-    <div style="font-size: 14px; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><span>✉️</span> <span id="compte-email">...</span></div>
-    <div style="display: inline-block; background: #fff8e1; color: #f57c00; padding: 6px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; border: 1px solid #ffe0b2;">⏳ PA VERIFYE</div>
+    <div style="font-size:14px;margin-top:14px">✉️ <span id="compte-email">...</span></div>
+    <span class="badge">⏳ PA VERIFYE</span>
   </div>
-  <h3 class="serif" style="color: #fff; font-size: 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">🛡️ Sekirite</h3>
-  <div class="menu-list" style="background: var(--card-bg); border-radius: 16px; border: 1px solid var(--card-border); padding: 0 15px;">
-    <div class="menu-item" onclick="alert('Fonctionnalité à venir !')" style="border-bottom: none;">
-      <div class="menu-left"><div class="menu-icon" style="background: #e3f2fd; color: #1976d2;">🔑</div><div><div style="font-size: 15px; font-weight: 600; color: #fff;">Chanje PIN</div><div style="font-size: 12px; color: #aaa;">Modifye PIN 4 chif ou</div></div></div>
+  <h3 style="font-size:17px;margin-bottom:8px">🛡️ Sekirite</h3>
+  <div class="panel">
+    <div class="menu-item" onclick="alert('Fonctionnalité à venir !')">
+      <div class="menu-left"><div class="menu-icon">🔑</div><div><div class="row-title">Chanje PIN</div><div class="row-sub">Modifye PIN 4 chif ou</div></div></div>
       <span class="arrow">›</span>
     </div>
   </div>
 </div>
 
 <div id="page-regles" class="page">
-  <div class="header" style="margin-bottom: 20px;">
-    <button class="btn-white" style="padding: 8px 16px; font-size: 12px;" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
-    <h1 style="font-size: 24px;">Règles</h1>
-    <div style="width: 40px;"></div>
+  <div class="back">
+    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
+    <h1>Règles</h1>
   </div>
-  <div class="card-list" style="padding: 20px;">
-    <h3 class="serif" style="color: var(--gold); font-size: 20px; margin-bottom: 15px;">Comment gagner de l'argent ?</h3>
-    <div style="margin-bottom: 15px;">
-      <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">🎬 1. Regarder des vidéos</div>
-      <div style="font-size: 13px; color: #aaa; line-height: 1.5;">Allez dans l'onglet "GAGNER", choisissez une vidéo, regardez-la jusqu'au bout et cliquez sur "Récupérer". L'argent est ajouté instantanément à votre solde.</div>
-    </div>
-    <div style="margin-bottom: 15px;">
-      <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">👥 2. Parrainer des amis</div>
-      <div style="font-size: 13px; color: #aaa; line-height: 1.5;">Allez dans l'onglet "ÉQUIPE", copiez votre lien unique et partagez-le. Chaque fois qu'un ami s'inscrit avec votre lien, vous gagnez <b style="color:var(--gold);">1.00$ USD</b> automatiquement !</div>
-    </div>
-    <div style="margin-bottom: 15px;">
-      <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">🎁 3. Prime quotidienne</div>
-      <div style="font-size: 13px; color: #aaa; line-height: 1.5;">Revenez chaque jour pour récupérer une prime de bienvenue (bientôt disponible).</div>
-    </div>
-    <h3 class="serif" style="color: var(--gold); font-size: 20px; margin-top: 25px; margin-bottom: 15px;">Retraits</h3>
-    <div style="margin-bottom: 15px;">
-      <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">💸 Le minimum est de 10$</div>
-      <div style="font-size: 13px; color: #aaa; line-height: 1.5;">Pour retirer votre argent, cliquez sur "Retirer" sur la page d'accueil. Entrez le montant et votre numéro MonCash, NatCash ou votre email PayPal. Votre demande sera traitée sous 24h à 48h.</div>
-    </div>
-    <div style="margin-bottom: 15px;">
-      <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">⚠️ Important</div>
-      <div style="font-size: 13px; color: #aaa; line-height: 1.5;">Nous ne tolérons pas la triche (bots, multi-comptes). Tout compte suspect sera banni sans avertissement.</div>
-    </div>
+  <div class="panel pad">
+    <h3 class="rule-h">Comment gagner de l'argent ?</h3>
+    <div class="rule"><b>🎬 Regarder des vidéos</b><p>Allez dans l'onglet « Gagner », choisissez une vidéo, regardez-la jusqu'au bout et appuyez sur « Récupérer ». L'argent est ajouté instantanément à votre solde.</p></div>
+    <div class="rule"><b>👥 Parrainer des amis</b><p>Dans l'onglet « Équipe », copiez votre lien unique et partagez-le. Chaque fois qu'un ami s'inscrit avec votre lien, vous gagnez <b style="display:inline;color:var(--accent)">1.00$ USD</b> automatiquement.</p></div>
+    <div class="rule"><b>🎁 Prime quotidienne</b><p>Revenez chaque jour pour récupérer une prime de bienvenue (bientôt disponible).</p></div>
+    <h3 class="rule-h" style="margin-top:26px">Retraits</h3>
+    <div class="rule"><b>💸 Minimum : 10$</b><p>Appuyez sur « Retirer » sur la page d'accueil. Entrez le montant et votre numéro MonCash, NatCash ou votre email PayPal. Votre demande est traitée sous 24 à 48 h.</p></div>
+    <div class="rule"><b>⚠️ Important</b><p>La triche (bots, multi-comptes) n'est pas tolérée. Tout compte suspect sera banni sans avertissement.</p></div>
   </div>
 </div>
 
 <!-- PAGE ADMIN -->
-<div id="page-admin" class="page" style="background: #1a1a1a; min-height: 100vh;">
-  <div class="header">
-    <h1 style="font-size: 24px;">Panneau Admin</h1>
-    <button class="btn-white" style="padding: 8px 12px; font-size: 12px;" onclick="logout()">Quitter</button>
+<div id="page-admin" class="page">
+  <div class="top">
+    <h1>Panneau admin</h1>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Quitter</button>
   </div>
-  
-  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-    <button class="btn-white" style="flex: 1; padding: 10px;" onclick="showAdminTab('withdrawals')">Retraits</button>
-    <button class="btn-gold" style="flex: 1; padding: 10px;" onclick="showAdminTab('users')">Utilisateurs</button>
+  <div style="display:flex;gap:10px;margin-bottom:16px">
+    <button class="btn btn-primary btn-sm" style="flex:1" onclick="showAdminTab('withdrawals')">Retraits</button>
+    <button class="btn btn-ghost btn-sm" style="flex:1" onclick="showAdminTab('users')">Utilisateurs</button>
   </div>
-
-  <div id="admin-withdrawals-list" class="card-list"></div>
-  <div id="admin-users-list" class="card-list" style="display: none;"></div>
+  <div id="admin-withdrawals-list" class="panel"></div>
+  <div id="admin-users-list" class="panel" style="display:none"></div>
 </div>
 
-<div class="bottom-nav" id="main-nav" style="display: none;">
-  <div class="nav-item active" onclick="switchTab('accueil', this)"><span class="nav-icon">🏠</span><span>ACCUEIL</span></div>
-  <div class="nav-item" onclick="switchTab('gagner', this)"><span class="nav-icon">▶</span><span>GAGNER</span></div>
-  <div class="nav-item" onclick="switchTab('equipe', this)"><span class="nav-icon">👥</span><span>ÉQUIPE</span></div>
-  <div class="nav-item" onclick="switchTab('portefeuille', this)"><span class="nav-icon">👛</span><span>PORTEFEUILLE</span></div>
-  <div class="nav-item" onclick="switchTab('moi', this)"><span class="nav-icon">👤</span><span>MOI</span></div>
-</div>
+<nav class="bottom-nav" id="main-nav" style="display:none">
+  <div class="nav-item active" onclick="switchTab('accueil', this)"><span class="nav-icon">🏠</span><span>Accueil</span></div>
+  <div class="nav-item" onclick="switchTab('gagner', this)"><span class="nav-icon">▶️</span><span>Gagner</span></div>
+  <div class="nav-item" onclick="switchTab('equipe', this)"><span class="nav-icon">👥</span><span>Équipe</span></div>
+  <div class="nav-item" onclick="switchTab('portefeuille', this)"><span class="nav-icon">👛</span><span>Portefeuille</span></div>
+  <div class="nav-item" onclick="switchTab('moi', this)"><span class="nav-icon">👤</span><span>Moi</span></div>
+</nav>
 
 <div class="modal-overlay" id="videoModal">
   <div class="video-container">
     <div class="timer-overlay" id="timerDisplay">Temps: 0s / 0s</div>
-    <video id="adVideo" controls playsinline poster="https://via.placeholder.com/400x250/111/444?text=Publicité"><source src="" type="video/mp4"></video>
+    <video id="adVideo" controls playsinline><source src="" type="video/mp4"></video>
   </div>
   <div class="modal-actions">
-    <button class="btn-white" style="background: #333; color: #fff;" onclick="closeVideoModal()">Fermer</button>
-    <button class="btn-gold" id="claimVideoBtn" disabled onclick="claimVideoReward()">Récupérer (0s)</button>
+    <button class="btn btn-white" onclick="closeVideoModal()">Fermer</button>
+    <button class="btn btn-primary" id="claimVideoBtn" disabled onclick="claimVideoReward()">Récupérer (0s)</button>
   </div>
 </div>
 
 <div class="modal-overlay" id="withdrawModal">
-  <div class="card-list" style="width: 100%; max-width: 350px; padding: 20px;">
-    <h3 class="serif" style="margin-bottom: 15px;">Retirer de l'argent</h3>
-    <label style="font-size: 12px; color: #aaa;">Montant (min 10$) :</label>
-    <input type="number" id="withdrawAmount" placeholder="Montant en USD" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 10px; margin-top: 5px;">
-    <label style="font-size: 12px; color: #aaa;">Méthode :</label>
-    <select id="withdrawMethod" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 10px; margin-top: 5px;">
-      <option value="MonCash">MonCash</option>
-      <option value="NatCash">NatCash</option>
-      <option value="PayPal">PayPal</option>
-    </select>
-    <label style="font-size: 12px; color: #aaa;">Votre numéro (ou email) :</label>
-    <input type="text" id="withdrawDetails" placeholder="Ex: 3712-3456 ou email" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 20px; margin-top: 5px;">
-    <div style="display: flex; gap: 10px;">
-      <button class="btn-white" style="flex: 1; background: #222; color: #fff;" onclick="document.getElementById('withdrawModal').classList.remove('active')">Annuler</button>
-      <button class="btn-gold" style="flex: 1;" onclick="confirmWithdraw()">Confirmer</button>
+  <div class="modal-card">
+    <h3>Retirer de l'argent</h3>
+    <label for="withdrawAmount">Montant (min 10$)</label>
+    <input type="number" id="withdrawAmount" placeholder="Montant en USD">
+    <label for="withdrawMethod">Méthode</label>
+    <select id="withdrawMethod"><option value="MonCash">MonCash</option><option value="NatCash">NatCash</option><option value="PayPal">PayPal</option></select>
+    <label for="withdrawDetails">Votre numéro (ou email)</label>
+    <input type="text" id="withdrawDetails" placeholder="Ex: 3712-3456 ou email">
+    <div class="row">
+      <button class="btn btn-ghost" onclick="document.getElementById('withdrawModal').classList.remove('active')">Annuler</button>
+      <button class="btn btn-primary" onclick="confirmWithdraw()">Confirmer</button>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="paymentModal">
-  <div class="card-list" style="width: 100%; max-width: 350px; padding: 20px;">
-    <h3 class="serif" style="margin-bottom: 15px;">Compte de paiement</h3>
-    <p style="font-size: 12px; color: #888; margin-bottom: 15px;">Enregistrez vos informations.</p>
-    <label style="font-size: 12px; color: #aaa;">Numéro MonCash / NatCash :</label>
-    <input type="text" id="moncash-input" placeholder="Ex: 3712-3456" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 10px; margin-top: 5px;">
-    <label style="font-size: 12px; color: #aaa;">Email PayPal :</label>
-    <input type="email" id="paypal-input" placeholder="Ex: email@domaine.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 20px; margin-top: 5px;">
-    <div style="display: flex; gap: 10px;">
-      <button class="btn-white" style="flex: 1; background: #222; color: #fff;" onclick="document.getElementById('paymentModal').classList.remove('active')">Fermer</button>
-      <button class="btn-gold" style="flex: 1;" onclick="savePaymentInfo()">Enregistrer</button>
+  <div class="modal-card">
+    <h3>Compte de paiement</h3>
+    <p class="row-sub">Enregistrez vos informations.</p>
+    <label for="moncash-input">Numéro MonCash / NatCash</label>
+    <input type="text" id="moncash-input" placeholder="Ex: 3712-3456">
+    <label for="paypal-input">Email PayPal</label>
+    <input type="email" id="paypal-input" placeholder="Ex: email@domaine.com">
+    <div class="row">
+      <button class="btn btn-ghost" onclick="document.getElementById('paymentModal').classList.remove('active')">Fermer</button>
+      <button class="btn btn-primary" onclick="savePaymentInfo()">Enregistrer</button>
     </div>
   </div>
 </div>
 
-<div id="toast-msg" style="display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.9); color:#000; padding:12px 24px; border-radius:30px; font-size:14px; font-weight:500; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,0.3); text-align:center;">Copié</div>
+<div id="toast-msg">Copié</div>
 
 <script>
   const API_URL = window.location.origin;
@@ -291,7 +337,7 @@
   let currentBalance = 0;
   let currentVideoReward = 0;
   let currentVideoTime = 0;
-  const ADMIN_PASSWORD = "admin123"; 
+  const ADMIN_PASSWORD = "admin123";
 
   async function login() {
     const user = document.getElementById('auth-username').value;
@@ -307,8 +353,8 @@
     try {
       const res = await fetch(`${API_URL}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: user, password: pass }) });
       const data = await res.json();
-      if (data.success) { currentUser = data.username; localStorage.setItem('adselect_user', data.username); window.location.reload(); } 
-      else { document.getElementById('auth-msg').innerHTML = `<span style="color:red">${data.error}</span>`; }
+      if (data.success) { currentUser = data.username; localStorage.setItem('adselect_user', data.username); window.location.reload(); }
+      else { document.getElementById('auth-msg').innerHTML = `<span style="color:var(--danger)">${data.error}</span>`; }
     } catch (e) { alert("Erreur serveur"); }
   }
 
@@ -320,8 +366,8 @@
     try {
       const res = await fetch(`${API_URL}/api/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: user, password: pass, referrer }) });
       const data = await res.json();
-      if (data.success) { alert("Compte créé ! Connecte-toi maintenant."); document.getElementById('auth-msg').innerHTML = `<span style="color:var(--gold)">Compte créé !</span>`; } 
-      else { document.getElementById('auth-msg').innerHTML = `<span style="color:red">${data.error}</span>`; }
+      if (data.success) { alert("Compte créé ! Connecte-toi maintenant."); document.getElementById('auth-msg').innerHTML = `<span style="color:var(--accent)">Compte créé !</span>`; }
+      else { document.getElementById('auth-msg').innerHTML = `<span style="color:var(--danger)">${data.error}</span>`; }
     } catch (e) { alert("Erreur serveur"); }
   }
 
@@ -345,7 +391,7 @@
       renderHistory(data.history);
       document.getElementById('team-count').textContent = data.teamCount;
       document.getElementById('profile-balance').textContent = `$${currentBalance.toFixed(2)}`;
-      
+
       const watched = data.user.videos_watched || 0;
       document.getElementById('profile-videos').textContent = watched;
       let level = "Débutant";
@@ -353,7 +399,7 @@
       if (watched >= 10) level = "Expert";
       document.getElementById('profile-level').textContent = level;
 
-      if (data.user.last_bonus === data.today) { const btn = document.getElementById('bonus-btn'); btn.disabled = true; btn.style.opacity = "0.5"; btn.textContent = "Déjà pris"; }
+      if (data.user.last_bonus === data.today) { const btn = document.getElementById('bonus-btn'); btn.disabled = true; btn.textContent = "Déjà pris"; }
     } catch (err) { console.error(err); }
   }
 
@@ -367,9 +413,7 @@
         const div = document.createElement('div');
         div.className = 'video-item';
         div.onclick = () => openVideoModal(video);
-        div.innerHTML = `<div style="width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg, #2c3e50, #000); display:flex; justify-content:center; align-items:center; font-size:20px;">▶</div>
-            <div style="flex:1; margin-left:15px;"><div style="font-size:14px; font-weight:600; margin-bottom:4px;">${video.title}</div><div style="font-size:12px; color:var(--gold); font-family:'Playfair Display',serif;">+$${video.reward.toFixed(2)} USD · ${video.time}s</div></div>
-            <div class="badge badge-gold">GAGNER</div>`;
+        div.innerHTML = `<div class="row-left"><div class="play">▶</div><div><div class="row-title">${video.title}</div><div class="row-sub">${video.time} secondes</div></div></div><div class="reward">+$${video.reward.toFixed(2)}</div>`;
         container.appendChild(div);
       });
     } catch (e) { console.error("Erreur vidéos", e); }
@@ -378,33 +422,31 @@
   function updateBalanceUI(balance) {
     const htg = (balance * 131).toFixed(0);
     document.getElementById('main-balance').textContent = `$${balance.toFixed(2)} USD`;
-    document.querySelector('.balance-sub').textContent = `≈ HTG ${htg} HTG`;
+    document.getElementById('htg-main').textContent = `≈ HTG ${htg} HTG`;
     document.getElementById('wallet-balance').textContent = `$${balance.toFixed(2)} USD`;
-    document.querySelector('#page-portefeuille div[style*="font-size: 16px"]').textContent = `≈ HTG ${htg} HTG`;
+    document.getElementById('htg-wallet').textContent = `≈ HTG ${htg} HTG`;
+    document.getElementById('goal-fill').style.width = Math.min(100, balance / 10 * 100) + '%';
+    document.getElementById('goal-text').textContent = balance >= 10 ? 'Vous pouvez retirer maintenant' : `Encore $${(10 - balance).toFixed(2)} avant votre premier retrait`;
   }
 
   function renderHistory(history) {
     const list = document.getElementById('history-list');
     list.innerHTML = '';
-    if (history.length === 0) { list.innerHTML = '<div style="color:#888; text-align:center; padding:20px;">Aucun historique</div>'; return; }
+    if (history.length === 0) { list.innerHTML = '<div class="empty">Aucun historique. Regardez une vidéo pour commencer.</div>'; return; }
     history.forEach(item => {
-      const htg = Math.abs(item.amount * 131).toFixed(0);
       const isGain = item.type === 'gain';
-      const color = isGain ? 'var(--gold)' : '#ef4444';
-      const sign = isGain ? '+' : '-';
-      const title = isGain ? 'Gain' : 'Retrait';
-      const badgeClass = isGain ? 'badge-green' : 'badge-red';
-      list.innerHTML += `<div class="card-row"><div class="row-left"><div class="icon-box">${isGain ? '+' : '💸'}</div><div><div class="row-title">${title}</div><div class="row-sub">${item.date}</div></div></div><div style="text-align: right;"><div style="font-size: 14px; font-family: 'Playfair Display', serif; color: ${color};">${sign}$${Math.abs(item.amount).toFixed(2)} USD</div><div class="badge ${badgeClass}" style="margin-top: 5px;">ACTIF</div></div></div>`;
+      list.innerHTML += `<div class="card-row"><div class="row-left"><div class="icon-box">${isGain ? '＋' : '💸'}</div><div><div class="row-title">${isGain ? 'Gain' : 'Retrait'}</div><div class="row-sub">${item.date}</div></div></div><div class="reward ${isGain ? 'gain' : 'loss'}">${isGain ? '+' : '-'}$${Math.abs(item.amount).toFixed(2)}</div></div>`;
     });
   }
 
   function openVideoModal(video) {
+    clearInterval(window.videoInterval);
     document.getElementById('videoModal').classList.add('active');
     const videoElement = document.getElementById('adVideo');
     videoElement.src = video.url; videoElement.currentTime = 0; let watchTime = 0; videoElement.play();
     currentVideoReward = video.reward; currentVideoTime = video.time;
-    const interval = setInterval(() => { if (!videoElement.paused && !videoElement.ended) { watchTime++; updateVideoUI(watchTime, video.time); } }, 1000);
-    window.videoInterval = interval;
+    updateVideoUI(0, video.time);
+    window.videoInterval = setInterval(() => { if (!videoElement.paused && !videoElement.ended) { watchTime++; updateVideoUI(watchTime, video.time); } }, 1000);
   }
 
   function closeVideoModal() { document.getElementById('videoModal').classList.remove('active'); document.getElementById('adVideo').pause(); clearInterval(window.videoInterval); }
@@ -412,7 +454,7 @@
   function updateVideoUI(time, totalTime) {
     document.getElementById('timerDisplay').textContent = `Temps: ${time}s / ${totalTime}s`;
     const btn = document.getElementById('claimVideoBtn');
-    if (time >= totalTime) { btn.disabled = false; btn.textContent = `Récupérer $${currentVideoReward.toFixed(2)}`; } 
+    if (time >= totalTime) { btn.disabled = false; btn.textContent = `Récupérer $${currentVideoReward.toFixed(2)}`; }
     else { btn.disabled = true; btn.textContent = `Récupérer (${time}s)`; }
   }
 
@@ -427,8 +469,8 @@
 
   function claimBonus() {
       const toast = document.createElement('div');
-      toast.innerHTML = "🎁 La prime quotidienne sera bientôt disponible !";
-      toast.style.cssText = `position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #111; color: var(--gold); border: 1px solid var(--gold); padding: 15px 25px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 9999; box-shadow: 0 4px 15px rgba(229, 193, 88, 0.2); opacity: 0; transition: opacity 0.3s ease;`;
+      toast.textContent = "🎁 La prime quotidienne sera bientôt disponible !";
+      toast.style.cssText = `position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:#fff;color:var(--accent);border:1px solid var(--accent);padding:14px 22px;border-radius:16px;font-weight:700;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s;width:max-content;max-width:90%;text-align:center`;
       document.body.appendChild(toast);
       setTimeout(() => toast.style.opacity = '1', 10);
       setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
@@ -459,6 +501,7 @@
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     document.getElementById('page-' + tabId).classList.add('active');
     if(navElement) navElement.classList.add('active');
+    window.scrollTo(0, 0);
   }
 
   function openAccountPage() {
@@ -498,20 +541,19 @@
       const requests = await res.json();
       const list = document.getElementById('admin-withdrawals-list');
       list.innerHTML = '';
-      if(requests.length === 0) { list.innerHTML = '<div style="color:#fff; text-align:center;">Aucune demande en attente.</div>'; return; }
+      if(requests.length === 0) { list.innerHTML = '<div class="empty">Aucune demande en attente.</div>'; return; }
       requests.forEach(req => {
           list.innerHTML += `
-            <div class="card-row" style="border-bottom: 1px solid #333; padding: 15px 0;">
+            <div class="card-row">
                 <div class="row-left">
-                    <div class="icon-box" style="background: #333; color: #fff;">💸</div>
-                    <div><div class="row-title" style="color:#fff;">${req.username}</div><div class="row-sub">${req.method} - <b style="color:var(--gold);">${req.details}</b> - ${req.date}</div></div>
+                    <div class="icon-box">💸</div>
+                    <div><div class="row-title">${req.username}</div><div class="row-sub">${req.method} · <b style="color:var(--accent)">${req.details}</b> · ${req.date}</div></div>
                 </div>
-                <div style="text-align: right;">
-                    <div style="color: var(--gold); font-weight: bold; font-size: 16px;">$${req.amount.toFixed(2)}</div>
-                    <button class="btn-gold" style="padding: 5px 10px; font-size: 10px; margin-top: 5px;" onclick="payRequest(${req.id})">Marquer Payé</button>
+                <div style="text-align:right">
+                    <div class="reward">$${req.amount.toFixed(2)}</div>
+                    <button class="btn btn-gold btn-sm" style="margin-top:6px" onclick="payRequest(${req.id})">Marquer payé</button>
                 </div>
-            </div>
-          `;
+            </div>`;
       });
   }
 
@@ -526,26 +568,23 @@
       const users = await res.json();
       const list = document.getElementById('admin-users-list');
       list.innerHTML = '';
-      if(users.length === 0) { list.innerHTML = '<div style="color:#fff; text-align:center;">Aucun utilisateur inscrit.</div>'; return; }
+      if(users.length === 0) { list.innerHTML = '<div class="empty">Aucun utilisateur inscrit.</div>'; return; }
       users.forEach(u => {
           list.innerHTML += `
-            <div class="card-row" style="border-bottom: 1px solid #333; padding: 15px 0;">
+            <div class="card-row">
                 <div class="row-left">
-                    <div class="icon-box" style="background: #333; color: var(--gold);">${u.username.charAt(0).toUpperCase()}</div>
+                    <div class="icon-box" style="color:var(--accent)">${u.username.charAt(0).toUpperCase()}</div>
                     <div>
-                        <div class="row-title" style="color:#fff;">${u.username}</div>
-                        <div class="row-sub">Vidéos: ${u.videos_watched} | Parrain: ${u.referrer || 'Aucun'}</div>
+                        <div class="row-title">${u.username}</div>
+                        <div class="row-sub">Vidéos : ${u.videos_watched} · Parrain : ${u.referrer || 'Aucun'}</div>
                     </div>
                 </div>
-                <div style="text-align: right;">
-                    <div style="color: #4ade80; font-weight: bold; font-size: 16px;">$${u.balance.toFixed(2)}</div>
-                </div>
-            </div>
-          `;
+                <div class="reward gain">$${u.balance.toFixed(2)}</div>
+            </div>`;
       });
   }
 
   window.onload = () => { loadData(); loadVideos(); };
 </script>
 </body>
-    </html>
+  </html>
