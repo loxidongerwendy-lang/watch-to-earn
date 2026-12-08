@@ -143,13 +143,26 @@ button{font-family:inherit;cursor:pointer}
 #toast-msg{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 22px;border-radius:99px;font-weight:600;font-size:14px;z-index:9999}
 #page-admin{max-width:720px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.22em}
+.icon-box,.menu-icon,.action i{color:var(--primary)}
+.icon-box .ic,.menu-icon .ic{width:20px;height:20px}
+.action i .ic{width:21px;height:21px}
+.nav-icon .ic{width:22px;height:22px;display:block}
+.play .ic{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.logo{color:#fff}.logo .ic{width:22px;height:22px;fill:currentColor;margin-left:2px}
+.rule b .ic{color:var(--primary);margin-right:6px}
+.arrow .ic{width:18px;height:18px;display:block}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.badge .ic{width:13px;height:13px;vertical-align:-.15em}
+.btn .ic{width:16px;height:16px;margin-right:4px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-playc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol><symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-warning" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol></defs></svg>
 
 <div id="login-screen">
   <div class="login-hero">
-    <div class="logo">▶</div>
+    <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></div>
     <h1>Regardez.<br>Gagnez. Retirez.</h1>
     <p>Des vidéos courtes, des gains réels, un retrait direct sur MonCash ou NatCash.</p>
   </div>
@@ -167,7 +180,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="page-accueil" class="page active">
   <div class="top">
     <div><p>Bonjour,</p><h1 id="ui-username-main">...</h1></div>
-    <div style="display:flex;gap:8px;align-items:center"><div class="chip">🌐 Français</div><button class="chip theme-btn" onclick="toggleTheme()" aria-label="Changer de thème"><span class="theme-ico">🌙</span></button></div>
+    <div style="display:flex;gap:8px;align-items:center"><div class="chip"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> Français</div><button class="chip theme-btn" onclick="toggleTheme()" aria-label="Changer de thème"><span class="theme-ico"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span></button></div>
   </div>
   <div class="hero">
     <div class="lbl">Solde disponible</div>
@@ -180,15 +193,15 @@ button{font-family:inherit;cursor:pointer}
     <div class="holder" id="ui-username-card">...</div>
   </div>
   <div class="actions">
-    <button class="action" onclick="openWithdrawModal()"><i>💸</i>Retirer</button>
-    <button class="action" onclick="switchTab('gagner', document.querySelector('.nav-item:nth-child(2)'))"><i>▶️</i>Gagner</button>
-    <button class="action" onclick="switchTab('equipe', document.querySelector('.nav-item:nth-child(3)'))"><i>👥</i>Inviter</button>
-    <button class="action" onclick="switchTab('portefeuille', document.querySelector('.nav-item:nth-child(4)'))"><i>🧾</i>Historique</button>
+    <button class="action" onclick="openWithdrawModal()"><i><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></i>Retirer</button>
+    <button class="action" onclick="switchTab('gagner', document.querySelector('.nav-item:nth-child(2)'))"><i><svg class="ic" aria-hidden="true"><use href="#i-playc"/></svg></i>Gagner</button>
+    <button class="action" onclick="switchTab('equipe', document.querySelector('.nav-item:nth-child(3)'))"><i><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></i>Inviter</button>
+    <button class="action" onclick="switchTab('portefeuille', document.querySelector('.nav-item:nth-child(4)'))"><i><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></i>Historique</button>
   </div>
   <div class="panel">
     <div class="card-row">
       <div class="row-left">
-        <div class="icon-box">🎁</div>
+        <div class="icon-box"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></div>
         <div><div class="row-title">Prime quotidienne</div><div class="row-sub">$3.00 USD · ≈ HTG 393</div></div>
       </div>
       <button class="btn btn-primary btn-sm" id="bonus-btn" onclick="claimBonus()">Récupérer</button>
@@ -235,53 +248,53 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="panel">
-    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon">👤</div><span>Mon compte</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="openPaymentModal()"><div class="menu-left"><div class="menu-icon">💳</div><span>Compte de paiement</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon">📖</div><span>Règles et fonctionnement</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon">❓</div><span>Aide et support</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="toggleTheme()"><div class="menu-left"><div class="menu-icon theme-ico">🌙</div><span class="theme-lbl">Mode nuit</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon" style="background:var(--danger-soft)">🚪</div><span style="color:var(--danger)">Déconnexion</span></div></div>
+    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><span>Mon compte</span></div><span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+    <div class="menu-item" onclick="openPaymentModal()"><div class="menu-left"><div class="menu-icon"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></div><span>Compte de paiement</span></div><span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></div><span>Règles et fonctionnement</span></div><span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></div><span>Aide et support</span></div><span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+    <div class="menu-item" onclick="toggleTheme()"><div class="menu-left"><div class="menu-icon theme-ico"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></div><span class="theme-lbl">Mode nuit</span></div><span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+    <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon" style="background:var(--danger-soft);color:var(--danger)"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg></div><span style="color:var(--danger)">Déconnexion</span></div></div>
   </div>
 </div>
 
 <div id="page-compte" class="page">
   <div class="back">
-    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
+    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Retour</button>
     <h1>Mon compte</h1>
   </div>
   <div class="id-card">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
         <h2 style="font-size:21px" id="compte-nom">...</h2>
-        <div style="font-size:14px;color:#B8C6E6">📱 MonCash / NatCash</div>
+        <div style="font-size:14px;color:#B8C6E6"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> MonCash / NatCash</div>
       </div>
       <div class="avatar" id="compte-avatar" style="width:54px;height:54px;font-size:24px">L</div>
     </div>
-    <div style="font-size:14px;margin-top:14px">✉️ <span id="compte-email">...</span></div>
-    <span class="badge">⏳ PA VERIFYE</span>
+    <div style="font-size:14px;margin-top:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> <span id="compte-email">...</span></div>
+    <span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> PA VERIFYE</span>
   </div>
-  <h3 style="font-size:17px;margin-bottom:8px">🛡️ Sekirite</h3>
+  <h3 style="font-size:17px;margin-bottom:8px"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Sekirite</h3>
   <div class="panel">
     <div class="menu-item" onclick="alert('Fonctionnalité à venir !')">
-      <div class="menu-left"><div class="menu-icon">🔑</div><div><div class="row-title">Chanje PIN</div><div class="row-sub">Modifye PIN 4 chif ou</div></div></div>
-      <span class="arrow">›</span>
+      <div class="menu-left"><div class="menu-icon"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></div><div><div class="row-title">Chanje PIN</div><div class="row-sub">Modifye PIN 4 chif ou</div></div></div>
+      <span class="arrow"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span>
     </div>
   </div>
 </div>
 
 <div id="page-regles" class="page">
   <div class="back">
-    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))">← Retour</button>
+    <button class="btn btn-ghost btn-sm" onclick="switchTab('moi', document.querySelector('.nav-item:nth-child(5)'))"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Retour</button>
     <h1>Règles</h1>
   </div>
   <div class="panel pad">
     <h3 class="rule-h">Comment gagner de l'argent ?</h3>
-    <div class="rule"><b>🎬 Regarder des vidéos</b><p>Allez dans l'onglet « Gagner », choisissez une vidéo, regardez-la jusqu'au bout et appuyez sur « Récupérer ». L'argent est ajouté instantanément à votre solde.</p></div>
-    <div class="rule"><b>👥 Parrainer des amis</b><p>Dans l'onglet « Équipe », copiez votre lien unique et partagez-le. Chaque fois qu'un ami s'inscrit avec votre lien, vous gagnez <b style="display:inline;color:var(--accent)">1.00$ USD</b> automatiquement.</p></div>
-    <div class="rule"><b>🎁 Prime quotidienne</b><p>Revenez chaque jour pour récupérer une prime de bienvenue (bientôt disponible).</p></div>
+    <div class="rule"><b><svg class="ic" aria-hidden="true"><use href="#i-playc"/></svg> Regarder des vidéos</b><p>Allez dans l'onglet « Gagner », choisissez une vidéo, regardez-la jusqu'au bout et appuyez sur « Récupérer ». L'argent est ajouté instantanément à votre solde.</p></div>
+    <div class="rule"><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Parrainer des amis</b><p>Dans l'onglet « Équipe », copiez votre lien unique et partagez-le. Chaque fois qu'un ami s'inscrit avec votre lien, vous gagnez <b style="display:inline;color:var(--accent)">1.00$ USD</b> automatiquement.</p></div>
+    <div class="rule"><b><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Prime quotidienne</b><p>Revenez chaque jour pour récupérer une prime de bienvenue (bientôt disponible).</p></div>
     <h3 class="rule-h" style="margin-top:26px">Retraits</h3>
-    <div class="rule"><b>💸 Minimum : 10$</b><p>Appuyez sur « Retirer » sur la page d'accueil. Entrez le montant et votre numéro MonCash, NatCash ou votre email PayPal. Votre demande est traitée sous 24 à 48 h.</p></div>
-    <div class="rule"><b>⚠️ Important</b><p>La triche (bots, multi-comptes) n'est pas tolérée. Tout compte suspect sera banni sans avertissement.</p></div>
+    <div class="rule"><b><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> Minimum : 10$</b><p>Appuyez sur « Retirer » sur la page d'accueil. Entrez le montant et votre numéro MonCash, NatCash ou votre email PayPal. Votre demande est traitée sous 24 à 48 h.</p></div>
+    <div class="rule"><b><svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg> Important</b><p>La triche (bots, multi-comptes) n'est pas tolérée. Tout compte suspect sera banni sans avertissement.</p></div>
   </div>
 </div>
 
@@ -300,11 +313,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <nav class="bottom-nav" id="main-nav" style="display:none">
-  <div class="nav-item active" onclick="switchTab('accueil', this)"><span class="nav-icon">🏠</span><span>Accueil</span></div>
-  <div class="nav-item" onclick="switchTab('gagner', this)"><span class="nav-icon">▶️</span><span>Gagner</span></div>
-  <div class="nav-item" onclick="switchTab('equipe', this)"><span class="nav-icon">👥</span><span>Équipe</span></div>
-  <div class="nav-item" onclick="switchTab('portefeuille', this)"><span class="nav-icon">👛</span><span>Portefeuille</span></div>
-  <div class="nav-item" onclick="switchTab('moi', this)"><span class="nav-icon">👤</span><span>Moi</span></div>
+  <div class="nav-item active" onclick="switchTab('accueil', this)"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span>Accueil</span></div>
+  <div class="nav-item" onclick="switchTab('gagner', this)"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-playc"/></svg></span><span>Gagner</span></div>
+  <div class="nav-item" onclick="switchTab('equipe', this)"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span>Équipe</span></div>
+  <div class="nav-item" onclick="switchTab('portefeuille', this)"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span>Portefeuille</span></div>
+  <div class="nav-item" onclick="switchTab('moi', this)"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span>Moi</span></div>
 </nav>
 
 <div class="modal-overlay" id="videoModal">
@@ -433,7 +446,7 @@ button{font-family:inherit;cursor:pointer}
         const div = document.createElement('div');
         div.className = 'video-item';
         div.onclick = () => openVideoModal(video);
-        div.innerHTML = `<div class="row-left"><div class="play">▶</div><div><div class="row-title">${video.title}</div><div class="row-sub">${video.time} secondes</div></div></div><div class="reward">+$${video.reward.toFixed(2)}</div>`;
+        div.innerHTML = `<div class="row-left"><div class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></div><div><div class="row-title">${video.title}</div><div class="row-sub">${video.time} secondes</div></div></div><div class="reward">+$${video.reward.toFixed(2)}</div>`;
         container.appendChild(div);
       });
     } catch (e) { console.error("Erreur vidéos", e); }
@@ -455,7 +468,7 @@ button{font-family:inherit;cursor:pointer}
     if (history.length === 0) { list.innerHTML = '<div class="empty">Aucun historique. Regardez une vidéo pour commencer.</div>'; return; }
     history.forEach(item => {
       const isGain = item.type === 'gain';
-      list.innerHTML += `<div class="card-row"><div class="row-left"><div class="icon-box">${isGain ? '＋' : '💸'}</div><div><div class="row-title">${isGain ? 'Gain' : 'Retrait'}</div><div class="row-sub">${item.date}</div></div></div><div class="reward ${isGain ? 'gain' : 'loss'}">${isGain ? '+' : '-'}$${Math.abs(item.amount).toFixed(2)}</div></div>`;
+      list.innerHTML += `<div class="card-row"><div class="row-left"><div class="icon-box">${isGain ? '<svg class="ic" aria-hidden="true"><use href="#i-down-left"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg>'}</div><div><div class="row-title">${isGain ? 'Gain' : 'Retrait'}</div><div class="row-sub">${item.date}</div></div></div><div class="reward ${isGain ? 'gain' : 'loss'}">${isGain ? '+' : '-'}$${Math.abs(item.amount).toFixed(2)}</div></div>`;
     });
   }
 
@@ -489,8 +502,8 @@ button{font-family:inherit;cursor:pointer}
 
   function claimBonus() {
       const toast = document.createElement('div');
-      toast.textContent = "🎁 La prime quotidienne sera bientôt disponible !";
-      toast.style.cssText = `position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--accent);border:1px solid var(--accent);padding:14px 22px;border-radius:16px;font-weight:700;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s;width:max-content;max-width:90%;text-align:center`;
+      toast.innerHTML = "<svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> La prime quotidienne sera bientôt disponible !";
+      toast.style.cssText = `display:flex;align-items:center;gap:8px;position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--accent);border:1px solid var(--accent);padding:14px 22px;border-radius:16px;font-weight:700;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s;width:max-content;max-width:90%;text-align:center`;
       document.body.appendChild(toast);
       setTimeout(() => toast.style.opacity = '1', 10);
       setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
@@ -566,7 +579,7 @@ button{font-family:inherit;cursor:pointer}
           list.innerHTML += `
             <div class="card-row">
                 <div class="row-left">
-                    <div class="icon-box">💸</div>
+                    <div class="icon-box"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg></div>
                     <div><div class="row-title">${req.username}</div><div class="row-sub">${req.method} · <b style="color:var(--accent)">${req.details}</b> · ${req.date}</div></div>
                 </div>
                 <div style="text-align:right">
@@ -608,7 +621,7 @@ button{font-family:inherit;cursor:pointer}
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('wte_theme', t); } catch (e) {}
     document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0A1226' : '#0B1B3A';
-    document.querySelectorAll('.theme-ico').forEach(e => e.textContent = t === 'dark' ? '☀️' : '🌙');
+    document.querySelectorAll('.theme-ico').forEach(e => e.innerHTML = t === 'dark' ? '<svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>');
     document.querySelectorAll('.theme-lbl').forEach(e => e.textContent = t === 'dark' ? 'Mode jour' : 'Mode nuit');
   }
   function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
@@ -616,4 +629,4 @@ button{font-family:inherit;cursor:pointer}
   window.onload = () => { applyTheme(document.documentElement.getAttribute('data-theme') || 'light'); loadData(); loadVideos(); };
 </script>
 </body>
-  </html>
+      </html>
