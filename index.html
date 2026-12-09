@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
 <title>Watch-to-Earn</title>
-<meta name="<meta name="google-site-verification" content="o3izno8BhYMSTUddryPlkhR8XSQMzYVBpmOzLpC1pMM" />" content="<meta name="google-site-verification" content="o3izno8BhYMSTUddryPlkhR8XSQMzYVBpmOzLpC1pMM" />" />
+<meta name="google-site-verification" content="o3izno8BhYMSTUddryPlkhR8XSQMzYVBpmOzLpC1pMM" />
+<script src="https://unpkg.com/lucide@latest"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,7 +72,7 @@ button{font-family:inherit;cursor:pointer}
 
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .action{background:var(--surface);border:0;border-radius:16px;padding:14px 4px 11px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--text)}
-.action i{font-style:normal;width:40px;height:40px;border-radius:13px;background:#EAEFFF;display:flex;align-items:center;justify-content:center;font-size:18px}
+.action .icon{width:40px;height:40px;border-radius:13px;background:#EAEFFF;display:flex;align-items:center;justify-content:center;padding:8px;color:var(--primary)}
 .action:active{transform:scale(.96)}
 
 .panel{background:var(--surface);border-radius:var(--r);padding:6px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -80,7 +81,7 @@ button{font-family:inherit;cursor:pointer}
 .card-row:last-child,.video-item:last-child{border-bottom:0}
 .video-item{cursor:pointer}
 .row-left{display:flex;align-items:center;gap:13px;min-width:0}
-.icon-box{flex:none;width:42px;height:42px;border-radius:13px;background:#EAEFFF;display:flex;justify-content:center;align-items:center;font-size:19px}
+.icon-box{flex:none;width:42px;height:42px;border-radius:13px;background:#EAEFFF;display:flex;justify-content:center;align-items:center;font-size:19px;color:var(--primary)}
 .row-title{font-weight:600;font-size:15px}
 .row-sub{font-size:13px;color:var(--muted);word-break:break-word}
 .play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:flex;justify-content:center;align-items:center;font-size:14px;box-shadow:0 6px 14px rgba(59,91,255,.3)}
@@ -105,7 +106,7 @@ button{font-family:inherit;cursor:pointer}
 .menu-item{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
 .menu-item:last-child{border-bottom:0}
 .menu-left{display:flex;align-items:center;gap:14px}
-.menu-icon{width:38px;height:38px;border-radius:12px;background:#EAEFFF;display:flex;justify-content:center;align-items:center}
+.menu-icon{width:38px;height:38px;border-radius:12px;background:#EAEFFF;display:flex;justify-content:center;align-items:center;color:var(--primary)}
 .arrow{color:#A3AEC4;font-size:20px}
 
 .back{display:flex;align-items:center;gap:12px;margin:4px 0 20px}
@@ -117,9 +118,9 @@ button{font-family:inherit;cursor:pointer}
 
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:100}
 .nav-item{flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:500;cursor:pointer;padding:4px 0}
-.nav-icon{font-size:19px;line-height:1;padding:5px 16px;border-radius:99px;transition:background .15s}
+.nav-item .icon{width:22px;height:22px;transition:all .15s}
 .nav-item.active{color:var(--primary);font-weight:700}
-.nav-item.active .nav-icon{background:#EAEFFF}
+.nav-item.active .icon{color:var(--primary)}
 
 .modal-overlay{position:fixed;inset:0;background:rgba(11,27,58,.7);backdrop-filter:blur(4px);z-index:1000;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
 .modal-overlay.active{display:flex}
@@ -171,15 +172,15 @@ button{font-family:inherit;cursor:pointer}
     <div class="holder" id="ui-username-card">...</div>
   </div>
   <div class="actions">
-    <button class="action" onclick="openWithdrawModal()"><i>💸</i>Retirer</button>
-    <button class="action" onclick="switchTab('gagner', document.querySelector('.nav-item:nth-child(2)'))"><i>▶️</i>Gagner</button>
-    <button class="action" onclick="switchTab('equipe', document.querySelector('.nav-item:nth-child(3)'))"><i>👥</i>Inviter</button>
-    <button class="action" onclick="switchTab('portefeuille', document.querySelector('.nav-item:nth-child(4)'))"><i>🧾</i>Historique</button>
+    <button class="action" onclick="openWithdrawModal()"><i class="icon" data-lucide="banknote"></i>Retirer</button>
+    <button class="action" onclick="switchTab('gagner', document.querySelector('.nav-item:nth-child(2)'))"><i class="icon" data-lucide="play-circle"></i>Gagner</button>
+    <button class="action" onclick="switchTab('equipe', document.querySelector('.nav-item:nth-child(3)'))"><i class="icon" data-lucide="users"></i>Inviter</button>
+    <button class="action" onclick="switchTab('portefeuille', document.querySelector('.nav-item:nth-child(4)'))"><i class="icon" data-lucide="history"></i>Historique</button>
   </div>
   <div class="panel">
     <div class="card-row">
       <div class="row-left">
-        <div class="icon-box">🎁</div>
+        <div class="icon-box"><i class="icon" data-lucide="gift"></i></div>
         <div><div class="row-title">Prime quotidienne</div><div class="row-sub">$3.00 USD · ≈ HTG 393</div></div>
       </div>
       <button class="btn btn-primary btn-sm" id="bonus-btn" onclick="claimBonus()">Récupérer</button>
@@ -226,11 +227,11 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="panel">
-    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon">👤</div><span>Mon compte</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="openPaymentModal()"><div class="menu-left"><div class="menu-icon">💳</div><span>Compte de paiement</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon">📖</div><span>Règles et fonctionnement</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon">❓</div><span>Aide et support</span></div><span class="arrow">›</span></div>
-    <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon" style="background:#FDECEC">🚪</div><span style="color:var(--danger)">Déconnexion</span></div></div>
+    <div class="menu-item" onclick="openAccountPage()"><div class="menu-left"><div class="menu-icon"><i class="icon" data-lucide="user"></i></div><span>Mon compte</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="openPaymentModal()"><div class="menu-left"><div class="menu-icon"><i class="icon" data-lucide="credit-card"></i></div><span>Compte de paiement</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="switchTab('regles', null)"><div class="menu-left"><div class="menu-icon"><i class="icon" data-lucide="book-open"></i></div><span>Règles et fonctionnement</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="alert('Support: support@watchtoearn.com')"><div class="menu-left"><div class="menu-icon"><i class="icon" data-lucide="help-circle"></i></div><span>Aide et support</span></div><span class="arrow">›</span></div>
+    <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon" style="background:#FDECEC;color:var(--danger)"><i class="icon" data-lucide="log-out"></i></div><span style="color:var(--danger)">Déconnexion</span></div></div>
   </div>
 </div>
 
@@ -253,7 +254,7 @@ button{font-family:inherit;cursor:pointer}
   <h3 style="font-size:17px;margin-bottom:8px">🛡️ Sekirite</h3>
   <div class="panel">
     <div class="menu-item" onclick="alert('Fonctionnalité à venir !')">
-      <div class="menu-left"><div class="menu-icon">🔑</div><div><div class="row-title">Chanje PIN</div><div class="row-sub">Modifye PIN 4 chif ou</div></div></div>
+      <div class="menu-left"><div class="menu-icon"><i class="icon" data-lucide="key"></i></div><div><div class="row-title">Chanje PIN</div><div class="row-sub">Modifye PIN 4 chif ou</div></div></div>
       <span class="arrow">›</span>
     </div>
   </div>
@@ -290,11 +291,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <nav class="bottom-nav" id="main-nav" style="display:none">
-  <div class="nav-item active" onclick="switchTab('accueil', this)"><span class="nav-icon">🏠</span><span>Accueil</span></div>
-  <div class="nav-item" onclick="switchTab('gagner', this)"><span class="nav-icon">▶️</span><span>Gagner</span></div>
-  <div class="nav-item" onclick="switchTab('equipe', this)"><span class="nav-icon">👥</span><span>Équipe</span></div>
-  <div class="nav-item" onclick="switchTab('portefeuille', this)"><span class="nav-icon">👛</span><span>Portefeuille</span></div>
-  <div class="nav-item" onclick="switchTab('moi', this)"><span class="nav-icon">👤</span><span>Moi</span></div>
+  <div class="nav-item active" onclick="switchTab('accueil', this)"><i class="icon" data-lucide="home"></i><span>Accueil</span></div>
+  <div class="nav-item" onclick="switchTab('gagner', this)"><i class="icon" data-lucide="play-circle"></i><span>Gagner</span></div>
+  <div class="nav-item" onclick="switchTab('equipe', this)"><i class="icon" data-lucide="users"></i><span>Équipe</span></div>
+  <div class="nav-item" onclick="switchTab('portefeuille', this)"><i class="icon" data-lucide="wallet"></i><span>Portefeuille</span></div>
+  <div class="nav-item" onclick="switchTab('moi', this)"><i class="icon" data-lucide="user"></i><span>Moi</span></div>
 </nav>
 
 <div class="modal-overlay" id="videoModal">
@@ -594,7 +595,7 @@ button{font-family:inherit;cursor:pointer}
       });
   }
 
-  window.onload = () => { loadData(); loadVideos(); };
+  window.onload = () => { loadData(); loadVideos(); lucide.createIcons(); };
 </script>
 </body>
-    </html>
+                                                           </html>
